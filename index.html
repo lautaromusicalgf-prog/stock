@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>StockApp</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+}
+
+/* LOGIN */
+#login {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("fondo.jpg"); /* CAMBIAR */
+    background-size: cover;
+}
+
+.login-box {
+    background: rgba(255,255,255,0.9);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.login-box img {
+    width: 100px;
+    margin-bottom: 10px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+    width: 200px;
+}
+
+button {
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* APP */
+#app {
+    display: none;
+    padding: 20px;
+    background: #f2f2f2;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header img {
+    width: 60px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #333;
+    color: white;
+}
+
+.delete {
+    background: red;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <div class="login-box">
+        <img src="logo.png"> <!-- CAMBIAR -->
+        <h2>Iniciar sesión</h2>
+
+        <input type="text" id="user" placeholder="Usuario"><br>
+        <input type="password" id="pass" placeholder="Contraseña"><br>
+
+        <button onclick="login()">Ingresar</button>
+    </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<header>
+    <img src="logo.png"> <!-- CAMBIAR -->
+    <h1>StockApp</h1>
+</header>
+
+<div class="card">
+<h2>Cargar producto</h2>
+
+<input type="text" id="nombre" placeholder="Producto">
+<input type="text" id="talle" placeholder="Talle">
+<input type="number" id="cantidad" placeholder="Cantidad">
+
+<button onclick="agregar()">Agregar</button>
+</div>
+
+<div class="card">
+<h2>Stock</h2>
+
+<table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Talle</th>
+<th>Cantidad</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody id="lista"></tbody>
+</table>
+
+</div>
+
+</div>
+
+<script>
+let stock = [];
+
+// LOGIN SIMPLE
+function login() {
+    let user = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+
+    if(user === "lautaro" && pass === "1234") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("app").style.display = "block";
+    } else {
+        alert("Usuario o contraseña incorrectos");
+    }
+}
+
+// STOCK
+function agregar() {
+    let nombre = document.getElementById("nombre").value;
+    let talle = document.getElementById("talle").value;
+    let cantidad = document.getElementById("cantidad").value;
+
+    if(!nombre || !talle || !cantidad) {
+        alert("Completar todo");
+        return;
+    }
+
+    stock.push({nombre, talle, cantidad});
+    render();
+}
+
+function render() {
+    let lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    stock.forEach((p, i) => {
+        lista.innerHTML += `
+        <tr>
+        <td>${p.nombre}</td>
+        <td>${p.talle}</td>
+        <td>${p.cantidad}</td>
+        <td><button class="delete" onclick="eliminar(${i})">X</button></td>
+        </tr>`;
+    });
+}
+
+function eliminar(i) {
+    stock.splice(i,1);
+    render();
+}
+</script>
+
+</body>
+</html>
